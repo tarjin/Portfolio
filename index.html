@@ -896,6 +896,39 @@
       .topbar nav { grid-column: 1 / -1; grid-row: 2; justify-content: center; gap: 8px; }
       .topbar nav .nav-cta { padding: 8px 10px; font-size: 12px; }
     }
+    /* Live product case studies. Full-width screenshots preserve the real application interface. */
+    .case-study-stack { display: grid; gap: 26px; }
+    .case-study.project-card { min-height: auto; display: block; padding: clamp(20px, 3vw, 36px); }
+    .case-study.project-card::after { pointer-events: none; }
+    .case-study h3 { font-size: clamp(2rem, 4.1vw, 3rem); margin: 13px 0 9px; }
+    .case-study .case-lead { font-size: 16px; max-width: 950px; margin: 0 0 23px; line-height: 1.65; }
+    .case-figure { margin: 0 0 20px; border: 1px solid #604b75; border-radius: 15px; background: #100d17; overflow: hidden; }
+    .case-figure > a { display: block; }
+    .case-figure img { display: block; width: 100%; height: auto; }
+    .case-figure figcaption { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 12px 15px; color: #d2c4e0; font-size: 12px; }
+    .case-figure figcaption a, .case-link { color: #e1ccff; text-decoration: none; font-weight: 800; }
+    .case-figure figcaption a:hover, .case-link:hover { text-decoration: underline; }
+    .case-metrics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-bottom: 22px; }
+    .case-metrics > div { background: rgba(255,255,255,.04); border: 1px solid #604b75; border-radius: 12px; padding: 17px; min-width: 0; }
+    .case-metrics strong { display: block; color: #f4edff; font-family: Georgia, serif; font-size: clamp(1.45rem, 3vw, 2.15rem); line-height: 1.15; overflow-wrap: anywhere; }
+    .case-metrics span { display: block; color: #d2c4e0; font-size: 12px; margin-top: 7px; font-weight: 650; }
+    .case-details { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 13px; }
+    .case-detail { background: rgba(255,255,255,.035); border: 1px solid #49375d; border-radius: 12px; padding: 20px; }
+    .case-detail h4 { color: #f4edff; font-size: 1.1rem; line-height: 1.28; margin: 0 0 10px; }
+    .case-detail p { margin: 0 0 10px; font-size: 14px; }
+    .case-detail p:last-child { margin-bottom: 0; }
+    .case-links { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 19px; margin-top: 22px; }
+    .case-links .btn.primary { background: #c4a1ff; border-color: #c4a1ff; color: #20162d; box-shadow: none; }
+    .case-link { font-size: 13px; }
+    .case-publishing { border: 1px solid #49375d; background: #171120; border-radius: 18px; padding: 26px; }
+    .case-publishing h3 { font-family: Georgia, serif; font-size: 1.7rem; margin: 10px 0 7px; }
+    .case-publishing p { color: #d2c4e0; margin: 0 0 12px; font-size: 14px; }
+    @media (max-width: 680px) {
+      .case-details, .case-metrics { grid-template-columns: 1fr; }
+      .case-detail { padding: 16px; }
+      .case-figure figcaption { align-items: flex-start; }
+      .case-study .case-lead { font-size: 14px; }
+    }
 </style>
 </head>
 <body>
@@ -921,7 +954,7 @@
 <a href="#recommendations">Recommendations</a>
 <a href="#selected-work">Selected work</a>
 <a class="nav-cta" href="Tarjin_Rahman_Resume.pdf?v=20261224.3">Download résumé</a>
-<a class="nav-cta portfolio-cta" href="Tarjin_Rahman_Professional_Portfolio.pdf?v=20261227.3" download>Download portfolio (PDF)</a>
+<a class="nav-cta portfolio-cta" href="Tarjin_Rahman_Professional_Portfolio.pdf?v=20261227.4" download>Download portfolio (PDF)</a>
 </nav>
 <div aria-label="Colour theme" class="theme-switch" role="group">
 <button aria-pressed="false" class="theme-option" data-theme-choice="light" title="Use light theme" type="button">☀ Light</button>
@@ -1285,49 +1318,89 @@
 <div class="section-label">Current work</div>
 <div>
 <h2 class="section-title">Research. Engineering. Human-centred innovation.</h2>
-<p class="section-intro">Red5Sorcery Books &amp; Media is an independent software innovation and applied research company focused on next-generation browser-based applications, client-side computing and human-centred technology. Across three publicly accessible products, I combine product strategy, experimental research, requirements engineering, data architecture, AI-assisted software engineering and accountable release validation. These client-side architectures are applicable to modern SaaS platforms, with the potential to reduce cloud infrastructure costs, improve scalability, strengthen data privacy and deliver high-performance browser-based customer experiences. I also publish technical books, source code and product documentation to make the research and engineering decisions inspectable.</p>
+<p class="section-intro">Red5Sorcery Books &amp; Media is an independent software innovation and applied research company. Across three publicly accessible products, I combine product strategy, experimental research, requirements engineering, data architecture, AI-assisted software engineering and accountable release validation. These client-side architectures are applicable to modern SaaS platforms, with the potential to reduce cloud infrastructure costs, improve scalability, strengthen privacy and deliver high-performance browser experiences.</p>
 </div>
 </div>
-<div class="project-grid">
-<article class="project-card primary-project" id="data-sculptor">
+<div class="case-study-stack">
+<article class="project-card primary-project case-study" id="data-sculptor">
 <div class="project-tag">Public LABS · Applied research &amp; data engineering</div>
 <h3>Red5Sorcery Data Sculptor</h3>
-<p><strong>Sovereign by design. Data work you can explain.</strong> A free, local-first browser workbench for analysts, business teams, researchers, educators and privacy-sensitive organizations. I founded, architected and released the product using Rust, WebAssembly (WASM) and JavaScript; analytical processing stays on the authorized local computer.</p>
-<p><strong>DS Data Games · formal collection completed December 23, 2026:</strong> I led a reproducible comparative study across seven qualified local data engines, three ordinary Windows computers, six workload sizes and two temporally separated campaigns. Across 20 eligible engine–machine pairs, 40 campaigns produced 4,800 reviewed formal trials and 960 in-session qualification trials. The largest Statistics Canada CSV (35100178.csv) is 7.25 GB with 29,014,718 rows and 16 columns (464,235,488 data values).</p>
-<p><strong>Measured performance:</strong> on the Intel N100 with 16 GB RAM, frozen CP042 Build 28 materialized the heavyweight fixture in median elapsed times of 97.470 s and 90.704 s in the two formal campaigns (20 observations per campaign at that size). Across the three arenas, Data Sculptor leads the December 23 provisional pooled gold-first table with 25 gold, six silver and no bronze positions. Measurements cover Speed, Effort and Greed; output correctness, evidence integrity and eligibility are documented in LABS. These are descriptive, workload-specific rankings, not official awards, universal superiority or measured Build 74 performance.</p>
-<p><strong>Customer value:</strong> free Web access, local processing, certified private Suitcases, explicit Work Orders, reusable DS-WORKFLOW instructions and Certificate-linked Receipts. Designed for Windows, macOS and Linux desktops and laptops running a compatible Chromium-based browser; Chrome or Edge recommended. Recommended minimum hardware: Intel N100 or equivalent with 16 GB RAM. Browser-based design is distinct from native-platform qualification.</p>
-<p><strong>Current product · Build 74 (December 27):</strong> the redesigned, certification-first interaction model has two qualified direct Work Orders: Select Source and Materialize Columns and Create Filter Mask. Ordered workflows are supported within the documented executable contract. The 26 other pending manual feature and utility entries are visible but disabled; Stats, Finance &amp; Science and GEO remain planned. Handbook and AI Assistance h12 are synchronized. The planned Windows-only Portable edition is not yet available.</p>
-<p><strong>Product leadership:</strong> requirements, UX, AI-assisted engineering, technical A/B testing, benchmark methodology and automation, release acceptance, versioned documentation and public deployment. My human-led approach separates workflow authoring from explicit execution and preserves evidence to improve inspectability, reproducibility and institutional handover.</p>
-<p><strong>Sovereign Workflow Architecture (SWA):</strong> a proposed workflow-language-first design pattern for professional web applications. It separates GUI and optional AI authoring from validated, user-authorized execution and governed evidence; cloud dependencies remain deliberate choices. Data Sculptor is a working case study, not proof of universal applicability.</p>
-<a class="project-link" href="https://red5sorcerydatasculptor.com" rel="noopener" target="_blank">Visit Red5SorceryDataSculptor.com <span>↗</span></a>
-<a class="project-link" href="https://red5sorcerydatasculptor.com/labs/#pooled-provisional-standings" rel="noopener" target="_blank">DS Data Games results and methods <span>↗</span></a>
-<a class="project-link" href="https://red5sorcerydatasculptor.com/app/docs/" rel="noopener" target="_blank">Current Handbook <span>↗</span></a>
-<a class="project-link" href="Red5Sorcery_Sovereign_Workflow_Architecture_Whitepaper_Draft_v0.1.pdf" rel="noopener" target="_blank">Read the SWA whitepaper (draft PDF) <span>↗</span></a>
+<p class="case-lead"><strong>Sovereign by design. Data work you can explain.</strong> A free, local-first browser workbench for analysts, business teams, researchers, educators and privacy-sensitive organizations. I founded, architected and released Data Sculptor using Rust, WebAssembly (WASM) and JavaScript; analytical processing stays on the authorized local computer.</p>
+<figure class="case-figure">
+<a href="https://red5sorcerydatasculptor.com/app/" target="_blank" rel="noopener" aria-label="Launch Data Sculptor in a new tab"><img src="assets/portfolio/data-sculptor-build74.jpg" width="1348" height="926" loading="lazy" alt="Actual Data Sculptor Build 74 application showing the private Suitcase workspace, navigation, execution and performance consoles, before a folder is selected."></a>
+<figcaption><span>Live application · CP042 Build 74 · December 27, 2026 · No Suitcase selected</span><a href="https://red5sorcerydatasculptor.com/app/" target="_blank" rel="noopener">Launch application ↗</a></figcaption>
+</figure>
+<div class="case-metrics" aria-label="Selected comparative research evidence">
+<div><strong>29,014,718</strong><span>Rows in the 7.25 GB heavyweight CSV</span></div>
+<div><strong>7 engines</strong><span>Qualified local data engines</span></div>
+<div><strong>4,800</strong><span>Reviewed formal trials; 960 qualifications</span></div>
+</div>
+<div class="case-details">
+<div class="case-detail"><h4>Customer problem &amp; product strategy</h4><p>Analysts need a practical way to prepare large files, retain evidence of what they did and keep sensitive material under their own control. Data Sculptor brings these responsibilities into one desktop-browser workbench instead of requiring a hosted analytical engine, an AI subscription or an ad hoc notebook environment.</p><p>Free web access, local processing, certified private Suitcases, explicit Work Orders, reusable DS-WORKFLOW instructions and Certificate-linked Receipts support data privacy, traceability and institutional handover.</p></div>
+<div class="case-detail"><h4>Architecture &amp; interaction design</h4><p>Rust/WASM processing and a JavaScript interface support local analytical execution. The certification-first interaction model makes workspace authorization explicit; users review prerequisites and execute Work Orders in their selected Suitcase.</p><p>Designed for Windows, macOS and Linux desktops and laptops running a compatible Chromium-based browser (Chrome or Edge recommended). Recommended minimum: Intel N100 or equivalent with 16 GB RAM. Formal acceptance testing has been on Windows; macOS/Linux acceptance has not been verified.</p></div>
+<div class="case-detail"><h4>Measured performance &amp; research rigor</h4><p>The DS Data Games formal collection concluded December 23, 2026: seven qualified engines, three ordinary Windows computers, six workload sizes, 20 eligible engine–machine pairs and 40 campaigns. The largest Statistics Canada CSV (35100178.csv) is 7.25 GB with 29,014,718 rows and 16 columns (464,235,488 data values).</p><p>On the Intel N100 with 16 GB RAM, frozen CP042 Build 28 materialized the heavyweight fixture in median elapsed times of 97.470 s and 90.704 s across two formal campaigns (20 observations per campaign at that size). Data Sculptor led the December 23 provisional pooled gold-first table with 25 gold, six silver and no bronze positions. Speed, Effort and Greed are documented with correctness and evidence requirements in LABS. These are descriptive, workload-specific rankings, not official awards, universal superiority or Build 74 performance.</p></div>
+<div class="case-detail"><h4>Human-led delivery &amp; current product status</h4><p>I lead requirements, UX, AI-assisted engineering, technical A/B testing, benchmark methodology and automation, release acceptance, versioned documentation and public deployment.</p><p>Build 74 (December 27) has two qualified direct Work Orders: Select Source and Materialize Columns and Create Filter Mask. Ordered workflows are supported within the documented executable contract. The 26 other pending manual feature and utility entries are visible but disabled; Stats, Finance &amp; Science and GEO remain planned. Handbook and AI Assistance h12 are synchronized. The planned Windows-only Portable edition is not yet available.</p><p>Sovereign Workflow Architecture (SWA) is my proposed workflow-language-first design pattern. It separates GUI and optional AI authoring from validated, user-authorized execution and governed evidence; Data Sculptor is a working case study, not proof of universal applicability.</p></div>
+</div>
+<div class="case-links">
+<a class="btn primary" href="https://red5sorcerydatasculptor.com/app/" rel="noopener" target="_blank">Open Data Sculptor ↗</a>
+<a class="case-link" href="https://red5sorcerydatasculptor.com/" rel="noopener" target="_blank">Product website ↗</a>
+<a class="case-link" href="https://red5sorcerydatasculptor.com/labs/#pooled-provisional-standings" rel="noopener" target="_blank">DS Data Games results &amp; methods ↗</a>
+<a class="case-link" href="https://red5sorcerydatasculptor.com/app/docs/" rel="noopener" target="_blank">Current Handbook ↗</a>
+<a class="case-link" href="Red5Sorcery_Sovereign_Workflow_Architecture_Whitepaper_Draft_v0.1.pdf" rel="noopener" target="_blank">SWA whitepaper (draft PDF) ↗</a>
+</div>
 </article>
-<article class="project-card" id="symphonycsv-studio">
+<article class="project-card case-study" id="symphonycsv-studio">
 <div class="project-tag">Public LABS · Open musical data &amp; creative tools</div>
 <h3>SymphonyCSV Studio</h3>
-<p><strong>The DAW before the DAW.</strong> A modern browser-based Portastudio for composing, arranging and auditioning music before moving into a digital audio workstation. Free to use, without an account.</p>
-<p>I founded, architected and launched the product using JavaScript, Rust and WebAssembly. The design combines six musical tracks (Piano Roll, Guitar TAB and Drums), two WAV audio tracks, shared effects, MIDI and audio export, portable project ZIPs and browser session recovery.</p>
-<p><strong>Product strategy:</strong> three publicly documented, royalty-free musical CSV formats (86, 135 and 21 fields) enable independent implementations and human- and AI-assisted composition. The formats are open; the application is not represented as open-source software.</p>
-<p><strong>Release assurance:</strong> 233 automated tests passed at release validation (107 JavaScript, 126 Rust), alongside WebAssembly build checks and manual browser acceptance. Versioned checkpoints, explicit acceptance criteria and guarded project import/recovery support reliable delivery.</p>
-<p><strong>Operational delivery:</strong> automated cloud deployment, privacy-conscious aggregate usage analytics, a two-question recommendation survey and validated database backups support post-launch learning and operations.</p>
-<a class="project-link" href="https://symphonycsvstudio.com/" rel="noopener" target="_blank">Visit SymphonyCSVStudio.com <span>↗</span></a>
-<a class="project-link" href="https://symphonycsvstudio.com/help/reference/" rel="noopener" target="_blank">Read the functional reference <span>↗</span></a>
-<a class="project-link" href="https://symphonycsvstudio.com/help/specs/" rel="noopener" target="_blank">Explore the open format specifications <span>↗</span></a>
+<p class="case-lead"><strong>The DAW before the DAW.</strong> A free browser-based composition and song-demo studio for musicians, songwriters and creators. I founded, architected and launched SymphonyCSV Studio to make composing, arranging, auditioning and sharing musical ideas possible before moving into a full digital audio workstation.</p>
+<figure class="case-figure">
+<a href="https://symphonycsvstudio.com/app/" target="_blank" rel="noopener" aria-label="Launch SymphonyCSV Studio in a new tab"><img src="assets/portfolio/symphonycsv-studio.jpg" width="1348" height="926" loading="lazy" alt="Actual SymphonyCSV Studio Playback Viewer showing six musical tracks, two WAV audio tracks, master spectrum monitor and shared effects routing in a clean workspace."></a>
+<figcaption><span>Live application · Playback Viewer · December 27, 2026 · No song loaded</span><a href="https://symphonycsvstudio.com/app/" target="_blank" rel="noopener">Launch application ↗</a></figcaption>
+</figure>
+<div class="case-metrics" aria-label="Studio capabilities and released validation">
+<div><strong>6 + 2</strong><span>Six musical and two recorded WAV audio tracks</span></div>
+<div><strong>3</strong><span>Open, royalty-free musical CSV formats</span></div>
+<div><strong>233</strong><span>Automated tests passed at recorded release validation</span></div>
+</div>
+<div class="case-details">
+<div class="case-detail"><h4>Customer problem &amp; product strategy</h4><p>Early-stage musical ideas should be easy to explore without committing to a complex production environment. SymphonyCSV Studio offers an accessible, free workspace for building demos, combining instruments and recorded audio, auditioning arrangements and sharing a stereo mix.</p><p>Readable musical data makes composition portable and supports manual or optional external AI-assisted authoring. Musicians can take compatible MIDI or audio exports to their preferred notation or production tools; the product is not a replacement for every professional DAW workflow.</p></div>
+<div class="case-detail"><h4>Interactive software &amp; architecture</h4><p>I designed the browser-native workflow using JavaScript, Rust and WebAssembly. Six musical tracks cover Piano Roll, Guitar TAB and Drums; two WAV tracks support recorded audio. Shared parallel chorus, delay and reverb, master compression, graphic EQ and an output spectrum monitor make the mixing architecture visible.</p><p>Portable project ZIPs, browser session recovery, MIDI import on supported tracks, MIDI export and stereo audio export support interoperability. Processing and project storage are local-first.</p></div>
+<div class="case-detail"><h4>Open data contracts &amp; interoperability</h4><p>Three openly documented, royalty-free musical CSV formats (86, 135 and 21 fields) describe musical parts in reusable structured data. The open specifications permit independent implementations and human- or AI-assisted composition. The application itself remains proprietary.</p><p>Published format specifications and functional reference turn product behavior into inspectable contracts, rather than requiring users to infer it from a graphical interface.</p></div>
+<div class="case-detail"><h4>Release assurance &amp; operational delivery</h4><p>I owned the concept, product requirements, architecture, interaction design, AI-assisted implementation, release criteria, documentation and public launch. The recorded release validation passed 233 automated tests (107 JavaScript, 126 Rust), alongside WebAssembly build checks and manual browser acceptance.</p><p>Versioned checkpoints, guarded project import/recovery, automated cloud deployment, privacy-conscious aggregate usage analytics, a two-question recommendation survey and validated database backups support responsible post-launch learning and operations.</p></div>
+</div>
+<div class="case-links">
+<a class="btn primary" href="https://symphonycsvstudio.com/app/" rel="noopener" target="_blank">Open SymphonyCSV Studio ↗</a>
+<a class="case-link" href="https://symphonycsvstudio.com/" rel="noopener" target="_blank">Product website ↗</a>
+<a class="case-link" href="https://symphonycsvstudio.com/help/reference/" rel="noopener" target="_blank">Functional reference ↗</a>
+<a class="case-link" href="https://symphonycsvstudio.com/help/specs/" rel="noopener" target="_blank">Open format specifications ↗</a>
+</div>
 </article>
-
-<article class="project-card">
-<div class="project-tag">Shipped product</div>
+<article class="project-card case-study cloak-case" id="cloak-your-secrets">
+<div class="project-tag">Shipped product · Privacy &amp; confidentiality</div>
 <h3>CloakYourSecrets.com</h3>
-<p>Designed, developed and shipped an offline browser-based privacy application for private diaries, the press and journalists, leveraging AI-assisted software engineering, testing and cloud deployment. Built with Rust and WebAssembly for local, offline processing.</p>
-<a class="project-link" href="https://cloakyoursecrets.com" rel="noopener" target="_blank">Visit CloakYourSecrets.com <span>↗</span></a>
+<p class="case-lead"><strong>Private files. Local processing. User control.</strong> I designed, developed and shipped a browser-based privacy application for personal diaries, the press and journalists. It gives users a local workflow for working with a ZIP archive and an image, without requiring accounts or source-file uploads.</p>
+<figure class="case-figure">
+<a href="https://cloakyoursecrets.com/" target="_blank" rel="noopener" aria-label="Launch CloakYourSecrets in a new tab"><img src="assets/portfolio/cloakyoursecrets.jpg" width="1363" height="936" loading="lazy" alt="Actual CloakYourSecrets application showing the local-processing privacy statement, Cloak and Decloak workspaces, ZIP and cover-image file controls and optional author note before files are selected."></a>
+<figcaption><span>Live application · Cloak workspace · December 27, 2026 · No files selected</span><a href="https://cloakyoursecrets.com/" target="_blank" rel="noopener">Launch application ↗</a></figcaption>
+</figure>
+<div class="case-metrics" aria-label="Privacy product design and capacity">
+<div><strong>Local</strong><span>Processing in the user's browser</span></div>
+<div><strong>40 MB</strong><span>Maximum ZIP size in the Large tier, with a suitable cover</span></div>
+<div><strong>No accounts</strong><span>Free for personal use across all capacity tiers</span></div>
+</div>
+<div class="case-details">
+<div class="case-detail"><h4>Customer problem &amp; privacy strategy</h4><p>Personal diaries and journalistic materials can contain sensitive notes and images. The product is designed to avoid unnecessary disclosure to an external processing service: ZIP archives, cover images and optional author notes are processed locally, not uploaded to a server.</p><p>Its public positioning emphasizes personal control, clear requirements and accessible use. Local processing is a privacy design choice, not a guarantee against every security or confidentiality threat.</p></div>
+<div class="case-detail"><h4>Architecture &amp; interaction design</h4><p>Rust and WebAssembly support the local processing engine in a browser-based interface. Separate Cloak and Decloak workspaces, explicit file selection, clear validation and an application console make the workflow understandable before processing begins.</p><p>Published capacity tiers allow ZIP archives of up to 6 MB, 20 MB and 40 MB respectively, subject to a suitable cover image and sufficient device memory. Original files are unchanged. All tiers are free for personal use.</p></div>
+<div class="case-detail"><h4>Design decisions &amp; responsible requirements</h4><p>Users retain control of input selection and output handling. The interface explains file requirements before an operation, offers an optional short author note, records a UTC timestamp and exposes processing status. No account registration or file upload is required for the application workflow.</p><p>Explicit limits and visible validation make the product easier to understand and avoid presenting privacy as an absolute security claim.</p></div>
+<div class="case-detail"><h4>Product ownership &amp; delivery evidence</h4><p>I owned the concept, requirements, user experience, AI-assisted engineering, testing, deployment, documentation and public release. The live application demonstrates the shipped browser interface and its local processing engine.</p><p>The portfolio includes a genuine screenshot of the initial workspace rather than a design mockup, so prospective employers can launch and inspect the product directly.</p></div>
+</div>
+<div class="case-links"><a class="btn primary" href="https://cloakyoursecrets.com/" rel="noopener" target="_blank">Open CloakYourSecrets.com ↗</a></div>
 </article>
-<article class="project-card">
+<article class="case-publishing">
 <div class="project-tag">Publishing</div>
 <h3>Books, code &amp; product evidence</h3>
-<p>Publishing technical work that makes product decisions, source code, privacy ideas, and data-analysis practices inspectable rather than mysterious.</p>
-<a class="project-link" href="#selected-work">Explore selected work <span>↓</span></a>
+<p>Publishing technical work that makes product decisions, source code, privacy ideas and data-analysis practices inspectable rather than mysterious.</p>
+<a class="case-link" href="#selected-work">Explore selected work ↓</a>
 </article>
 </div>
 </div>
@@ -1638,7 +1711,7 @@
 <a href="https://red5sorcerydatasculptor.com" rel="noopener" target="_blank">Data Sculptor ↗</a>
 <a href="https://cloakyoursecrets.com" rel="noopener" target="_blank">CloakYourSecrets.com ↗</a>
 <a href="Tarjin_Rahman_Resume.pdf?v=20261224.3">Download résumé</a>
-<a href="Tarjin_Rahman_Professional_Portfolio.pdf?v=20261227.3">Download portfolio (PDF)</a>
+<a href="Tarjin_Rahman_Professional_Portfolio.pdf?v=20261227.4">Download portfolio (PDF)</a>
 </div>
 </div>
 </div>
@@ -1694,3 +1767,4 @@
 </script>
 </body>
 </html>
+
