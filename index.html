@@ -864,6 +864,38 @@
     .recommendation-card footer { background: transparent !important; padding-bottom: 0; }
     .brand .mark { box-shadow: 0 4px 14px rgba(105,70,156,.20); }
     html[data-theme="dark"] .brand .mark { box-shadow: none; }
+
+    /* Keep both employer downloads together and visible at the top. */
+    .topbar nav { gap: 13px; font-size: 13px; }
+    .topbar .brand, .topbar nav .nav-cta, .topbar .theme-switch { white-space: nowrap; }
+    .topbar nav .portfolio-cta {
+      background: var(--accent-soft);
+      color: var(--accent-deep) !important;
+      border: 1px solid var(--line);
+    }
+    html[data-theme="dark"] .topbar nav .portfolio-cta {
+      background: var(--accent-soft);
+      color: var(--accent-deep) !important;
+      border-color: var(--line);
+    }
+    @media (max-width: 1100px) {
+      .topbar nav a:not(.nav-cta) { display: none; }
+    }
+    @media (max-width: 680px) {
+      .topbar-inner {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 0;
+      }
+      .topbar .brand { grid-column: 1; grid-row: 1; min-width: 0; }
+      .topbar .brand span:last-child { display: inline; }
+      .topbar .top-actions { display: contents; }
+      .topbar .theme-switch { grid-column: 2; grid-row: 1; }
+      .topbar nav { grid-column: 1 / -1; grid-row: 2; justify-content: center; gap: 8px; }
+      .topbar nav .nav-cta { padding: 8px 10px; font-size: 12px; }
+    }
 </style>
 </head>
 <body>
@@ -889,6 +921,7 @@
 <a href="#recommendations">Recommendations</a>
 <a href="#selected-work">Selected work</a>
 <a class="nav-cta" href="Tarjin_Rahman_Resume.pdf?v=20261224.3">Download résumé</a>
+<a class="nav-cta portfolio-cta" href="Tarjin_Rahman_Professional_Portfolio.pdf?v=20261227.2" download>Download portfolio (PDF)</a>
 </nav>
 <div aria-label="Colour theme" class="theme-switch" role="group">
 <button aria-pressed="false" class="theme-option" data-theme-choice="light" title="Use light theme" type="button">☀ Light</button>
