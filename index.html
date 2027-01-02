@@ -929,6 +929,13 @@
       .case-figure figcaption { align-items: flex-start; }
       .case-study .case-lead { font-size: 14px; }
     }
+
+    .institute-highlight { margin-top: 20px; padding: 18px 20px; background: #21172f; border: 1px solid #69488d; border-radius: 12px; }
+    .institute-highlight .type { font-size: 12px; color: #c4a1ff; font-weight: 700; }
+    .institute-highlight h2 { color: #f1eafa; font-size: clamp(21px, 2.6vw, 27px); letter-spacing: -.025em; line-height: 1.2; margin: 6px 0 8px; }
+    .institute-highlight p { color: #ded1ec; font-size: 15px; margin: 0 0 12px; line-height: 1.5; }
+    .institute-highlight .links { display: flex; flex-wrap: wrap; gap: 8px; }
+    .institute-highlight .links a { border: 1px solid #69488d; border-radius: 7px; background: #251a36; color: #eadbff; padding: 7px 12px; font-weight: 700; font-size: 13px; }
 </style>
 </head>
 <body>
@@ -953,8 +960,8 @@
 <a href="#experience">Experience</a>
 <a href="#recommendations">Recommendations</a>
 <a href="#selected-work">Selected work</a>
-<a class="nav-cta" href="Tarjin_Rahman_Resume.pdf?v=20270102.1">Download résumé</a>
-<a class="nav-cta portfolio-cta" href="Tarjin_Rahman_Professional_Portfolio.pdf?v=20270102.1" download>Download portfolio (PDF)</a>
+<a class="nav-cta" href="Tarjin_Rahman_Resume.pdf?v=20270102.2">Download résumé</a>
+<a class="nav-cta portfolio-cta" href="Tarjin_Rahman_Professional_Portfolio.pdf?v=20270102.2" download>Download portfolio (PDF)</a>
 </nav>
 <div aria-label="Colour theme" class="theme-switch" role="group">
 <button aria-pressed="false" class="theme-option" data-theme-choice="light" title="Use light theme" type="button">☀ Light</button>
@@ -975,11 +982,18 @@
 <span>I’m seeking senior Product Manager and Product Lead opportunities in SaaS, AI-enabled products and data-intensive software—where my experience in research, strategy and delivery can make a difference.</span>
 <small>Halifax/Dartmouth · Open to remote opportunities worldwide · Will consider relocation for the right opportunity</small>
 </div>
-<p class="hero-copy"><span>Product, research and analytics leader with 10+ years of experience spanning Microsoft, Adobe, commercial software delivery and public-sector decision support. I combine product strategy, human-centred design and data expertise with experience building with AI.</span><span class="hero-copy-second">Today, as Founder &amp; Product Lead at Red5Sorcery, I lead three publicly accessible products. Red5Sorcery Data Sculptor extends beyond a browser workbench into sovereign analytical infrastructure for humans and AI agents. Its reusable governed Work Orders separate research reasoning from local computation, preserve research context and aim to reduce repeated code generation and potential token costs. My work connects SaaS architecture, experimental research, privacy and accountable AI-assisted delivery.</span></p><div aria-label="Career highlights at a glance" class="proof-strip"><span>7.25 GB CSV · 29 million+ rows · all 16 columns</span><span>DS Data Games · 7 engines · 4,800 formal trials · 25 gold medals</span><span>Rust / WebAssembly · native Linux CLI · local-first computing</span><span>Three public products · AI-assisted engineering</span><span>Microsoft UX + Adobe Global Market Research</span><span>ACDSee Pro Mac v1 + v2 · distributed dev &amp; QA</span><span>Siren Field User + Siren Web · NEMSIS 3.4.0</span></div>
+<p class="hero-copy"><span>Product, research and analytics leader with 10+ years of experience spanning Microsoft, Adobe, commercial software delivery and public-sector decision support. I combine product strategy, human-centred design and data expertise with experience building with AI.</span><span class="hero-copy-second">Today, as Founder &amp; Product Lead at Red5Sorcery, I lead three publicly accessible products. Red5Sorcery Data Sculptor extends beyond a browser workbench into sovereign analytical infrastructure for humans and AI agents. Its reusable governed Work Orders separate research reasoning from local computation, preserve research context and aim to reduce repeated code generation and potential token costs. My work connects SaaS architecture, experimental research, privacy and accountable AI-assisted delivery.</span></p>
+<article class="institute-highlight" aria-labelledby="r5-hero-title">
+<div class="type">Research &amp; publishing · January 2027</div>
+<h2 id="r5-hero-title">The R5 Research Institute</h2>
+<p>Founded a public-interest research and publishing initiative. Launched Episode 001 on the Data Sculptor benchmarking study, with open data, methods and editorial guidance.</p>
+<div class="links"><a href="https://red5sorcerydatasculptor.com/R5Institute/" rel="noopener" target="_blank">Visit the Institute ↗</a> <a href="https://red5sorcerydatasculptor.com/R5Institute/#episode-001" rel="noopener" target="_blank">Watch Episode 001 ↗</a></div>
+</article>
+<div aria-label="Career highlights at a glance" class="proof-strip"><span>7.25 GB CSV · 29 million+ rows · all 16 columns</span><span>DS Data Games · 7 engines · 4,800 formal trials · 25 gold medals</span><span>Rust / WebAssembly · native Linux CLI · local-first computing</span><span>Three public products · AI-assisted engineering</span><span>Microsoft UX + Adobe Global Market Research</span><span>ACDSee Pro Mac v1 + v2 · distributed dev &amp; QA</span><span>Siren Field User + Siren Web · NEMSIS 3.4.0</span></div>
 <div class="hero-actions">
 <a class="btn primary" href="#product-record">See my product record ↓</a>
 <a class="btn" href="#data-sculptor">Data Sculptor case study ↓</a>
-<a class="btn" href="https://red5sorcerydatasculptor.com/labs/whitepaper/" rel="noopener" target="_blank">Benchmark whitepaper ↗</a>
+<a class="btn" href="https://red5sorcerydatasculptor.com/R5Institute/" rel="noopener" target="_blank">R5 Research Institute ↗</a>
 
 <a class="btn dark" href="https://www.linkedin.com/in/red5sorcery" rel="noopener" target="_blank">LinkedIn ↗</a>
 <a class="btn" href="mailto:tarjin@gmail.com">Email me</a>
@@ -1625,11 +1639,17 @@
 </div>
 </div>
 <div class="work-grid">
+<article class="work-card" id="r5-research-institute">
+<div class="type">Research &amp; publishing · January 2027</div>
+<h3>The R5 Research Institute</h3>
+<p>Founded a public-interest research and publishing initiative. Launched Episode 001 on the Data Sculptor benchmarking study, with open data, methods and editorial guidance. Read the story. Examine the evidence.</p>
+<div class="links"><a href="https://red5sorcerydatasculptor.com/R5Institute/" rel="noopener" target="_blank">Visit the Institute ↗</a> <a href="https://red5sorcerydatasculptor.com/R5Institute/#episode-001" rel="noopener" target="_blank">Watch Episode 001 ↗</a></div>
+</article>
 <article class="work-card" id="ds-data-games-whitepaper">
 <div class="type">Research Whitepaper · January 2, 2027 · Version 1.0</div>
 <h3>Performance Curves of Modern Data Engines: Speed, Effort and Greed Across Workload Sizes and Commodity Hardware</h3>
 <p>Spock (ChatGPT), AI first author; Tarjin Rahman, Research Director and accountable human author. Seven engines across three commodity computers, with 4,800 formal trials and 960 qualifications. Final gold-first medal standings: Data Sculptor won 25 gold, six silver and zero bronze; DataFusion won all three independent rank-points championships. Developer-led research, not independently peer reviewed.</p>
-<div class="links"><a href="https://red5sorcerydatasculptor.com/labs/whitepaper/" rel="noopener" target="_blank">Read complete whitepaper, PDF &amp; raw data ↗</a></div>
+<div class="links"><a href="https://red5sorcerydatasculptor.com/labs/whitepaper/" rel="noopener" target="_blank">Read complete whitepaper, PDF &amp; raw data ↗</a> <a href="https://red5sorcerydatasculptor.com/R5Institute/" rel="noopener" target="_blank">R5 Research Institute ↗</a> <a href="https://red5sorcerydatasculptor.com/R5Institute/#episode-001" rel="noopener" target="_blank">Watch Episode 001 ↗</a></div>
 </article>
 <article class="work-card" id="swa-whitepaper">
 <div class="type">Architecture Whitepaper · December 24, 2026 · Draft v0.1</div>
@@ -1718,8 +1738,8 @@
 <a href="https://symphonycsvstudio.com/" rel="noopener" target="_blank">SymphonyCSV Studio ↗</a>
 <a href="https://red5sorcerydatasculptor.com" rel="noopener" target="_blank">Data Sculptor ↗</a>
 <a href="https://cloakyoursecrets.com" rel="noopener" target="_blank">CloakYourSecrets.com ↗</a>
-<a href="Tarjin_Rahman_Resume.pdf?v=20270102.1">Download résumé</a>
-<a href="Tarjin_Rahman_Professional_Portfolio.pdf?v=20270102.1">Download portfolio (PDF)</a>
+<a href="Tarjin_Rahman_Resume.pdf?v=20270102.2">Download résumé</a>
+<a href="Tarjin_Rahman_Professional_Portfolio.pdf?v=20270102.2">Download portfolio (PDF)</a>
 </div>
 </div>
 </div>
